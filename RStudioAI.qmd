@@ -1,0 +1,400 @@
+---
+title: "Coding with AI in RStudio"
+subtitle: "LatinR 2025"
+date: "December 2 2025"
+format:
+  revealjs:
+    slide-number: true
+    theme: slides.scss
+editor: visual
+---
+
+# 👋 Hello!
+
+## 
+
+::::::: columns
+:::: {.column width="50%"}
+#### Juan Cruz Rodriguez
+
+![](imgs/Juan.jpg){width="30%"}\
+[`r fontawesome::fa(name = "github")` \@jcrodriguez1989](https://github.com/jcrodriguez1989)\
+[`r fontawesome::fa(name = "link")` Personal site](https://jcrodriguez.rbind.io/)\
+
+::: smaller-font
+-   Software Engineer
+-   Data Scientist
+-   SaaS Builder
+:::
+::::
+
+:::: {.column width="50%"}
+#### Luis D. Verde Arregoitia
+
+![](imgs/ldva.jpg){width="30%"}\
+[`r fontawesome::fa(name = "github")` \@LuisDVA](https://github.com/luisdva)\
+[`r fontawesome::fa(name = "link")` liomys.mx](https://liomys.mx)\
+
+::: smaller-font
+-   Mammals, macroecology, conservation
+-   Certified Instructor & mentor
+-   Package developer
+:::
+::::
+:::::::
+
+## Online Guide
+
+- Tools, packages, and extensions for working with LLMs + R  
+- English and Spanish, updated 2x/month
+
+![[home](https://luisdva.github.io/llmsr-book/)](imgs/llmcov.png){width="55%"}
+
+## Quick Start
+
+Packages for today
+
+`install.packages(c("gander", "ellmer", "gptstudio","chatgpt","myownrobs"))`
+
+`remotes::install_github("jcrodriguez1989/thesimpsons")`
+
+<br/>
+We need an API key to identify ourselves to the model provider and authenticate our encrypted connection to their servers
+
+**Temporary key setup**:  
+`Sys.setenv(OPENAI_API_KEY = "api_key")` 
+
+## Language models
+
+Predict and generate text by estimating the probability of tokens occurring in a given sequence.
+
+<br/>
+
+### *Large* language models
+
+Add more parameters and massive datasets, enabling more complex tasks
+
+<br/>
+
+#### Tokens
+
+Basic units of text that LLMs use to process language. May be words, letters or numbers, character sets, combinations of words, and punctuation.
+
+## 
+
+<br/><br/>
+
+:::::: columns
+::: {.column width="30%"}
+![Image created with DALL·E](imgs/mami.png)
+:::
+
+:::: {.column width="70%"}
+::: large-font-slide
+After drinking some water, the dog went back to the bed to feed her \_\_\_\_\_\_\_\_\_\_\_.
+:::
+::::
+::::::
+
+. . .
+
+## Demo
+
+Token Possibilities app by Garrick Aiden Buie  
+
+Code to run the app locally on your machine can be found [here](https://github.com/posit-conf-2025/llm/blob/f41bb7edd37f20a44ec76cb35e9791bd60082837/_demos/04_token-possibilities/app.R)
+
+## 
+
+Jim Amos on linkedin:
+
+> LLMs are language calculators: they use Natural Language Processing algorithms to intepret prompts then generate statistically plausible answers rendered from algebraic vectors...
+
+. . .
+
+<br/>
+
+**statistically plausible** can be good enough for what we need
+
+## LLMs can help us with:
+
+::: large-font-slide
+Text generation, translation, sentiment analysis, **writing and debugging code**, generating images and videos, etc.
+:::
+
+
+## 
+
+> I believe everyone deserves the ability to automate tedious tasks in their lives with computers - Simon Willison
+
+> ..providing a way for people to talk with machines in plain language constitutes a dramatic step forward in making computing accessible to everyone - Carl Bergstrom (paraphrased)
+
+# Coding with LLMs
+
+## Autocomplete
+
+<br/>
+
+-   Models suggest 'ghost text' as we type\
+-   Very distracting during teaching\
+-   Suggestions may be unhelpful but mostly harmless
+
+> In RStudio completions can be enabled with GitHub Copilot 
+
+## Chats
+
+<br/>
+
+-   Send prompts, get answers
+-   Often let us provide context and upload files
+-   Results can be copied or inserted directly to a script
+
+
+> Can be used on the web, in IDEs, command lines, apps, etc.
+
+## Agents
+
+-   Can run code and change files
+-   Follow a general plan
+-   Work on a task 'autonomously'
+-   Token-hungry and potentially slow
+-   Makes us assume that results are correct
+
+
+## Where are the models? Who makes them?
+
+<br/>
+
+Many popular models live on the cloud
+
+-   [OpenAI](https://openai.com/) (Known for GPT series including ChatGPT)
+-   [Google AI](https://ai.google.dev/) (Gemini models)
+-   [Anthropic](https://www.anthropic.com/) (Claude models)
+-   [DeepSeek](https://www.deepseek.com/en) (DeepSeek R1)
+-   [GitHub Copilot](https://github.com/copilot) (multiple models)
+
+
+
+## Cloud-Hosted models
+
+:::::: columns
+::: {.column width="43%"}
+👍  
+
+-   Relatively easy setup  
+-   Create account, set up billing if applicable, get an API key  
+-   Access to new and in-development models and massive computing power
+
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="43%"}
+
+👎  
+
+-   Can be costly
+
+-   Need internet access
+
+-   We send our data to the API
+
+:::
+::::::
+
+
+## Which model do I use?
+
+### Considerations
+
+::::: columns
+::: {.column width="43%"}
+-   Pricing
+-   Free tiers, token pricing, billing policies
+-   Context Windows
+-   **Compatibility with our chosen tools**
+-   Speed
+:::
+
+::: {.column width="4%"}
+:::
+
+
+::: {.column width="42%"}
+-   Performance
+-   Privacy
+-   Hardware
+:::
+:::::
+
+
+## Traditional Workflow
+
+::: incremental
+-   Ask the chatbot in the browser
+-   Copy the response and paste it in R
+-   Share the errors or output with the chat
+-   Repeat (and potentially introduce errors)
+:::
+
+
+## However
+
+Shifting our attention between different tasks or programs can be tiring and make us less productive and efficient.<br/>
+***
+
+. . . 
+
+Copying and pasting code snippets and console output back and forth can lead to mistakes and loss of context.<br/>
+***<br/>
+
+. . . 
+
+The chat window in a browser is unaware of our files and our R environment.<br/>
+
+
+## Context-aware help
+
+-   Ask the chatbot in the ~~browser~~ IDE
+-   ~~Copy~~ Apply the response ~~and paste it~~ in R
+-   ~~Share the errors or output with the chat~~
+-   Repeat ~~(and potentially introduce errors)~~
+
+## AI in RStudio
+
+::: incremental
+- Interact with LLMs in the R console  
+- Call RStudio Addins that interact with LLMs  
+- Chat with an assistant running in the Viewer pane  
+- Use CLI tools from the terminal pane 
+:::
+
+
+## Interact with LLMs in the R console
+
+::::: columns
+::: {.column width="20%"}
+![](https://ellmer.tidyverse.org/logo.png){width="80%"}
+:::
+
+::: {.column width="80%"}
+### ellmer 
+
+-   Robust and designed specifically for easy interaction with LLMs directly from R
+
+-   Broad provider support and meant for production  
+
+-   Allows models to extend their capabilities by executing R code
+
+-   Outputs are immediately usable in R
+
+[`r fontawesome::fa(name = "link")` ellmer.tidyverse.org](https://ellmer.tidyverse.org)
+:::
+:::::
+
+##
+
+```{r}
+#| eval: false
+#| echo: true
+library(ellmer)
+my_chat <- chat_openai() 
+my_chat
+```
+
+## Interacting with the chat object
+
+Without leaving R:
+
+</br>
+
+::::: columns
+::: {.column width="50%"}
+### In the R console
+
+`live_console(my_chat)`
+:::
+
+::: {.column width="50%"}
+### In our web browser
+
+`live_browser(my_chat)`
+:::
+:::::
+
+
+
+# RStudio Addins
+
+## gander
+
+::::: columns
+::: {.column width="25%"}
+![](https://simonpcouch.github.io/gander/logo.png)
+:::
+
+::: {.column width="75%"}
+-   More than a simple chat window
+-   Powered by `ellmer`
+-   RStudio & Positron
+:::
+:::::
+
+gander receives a snapshot of our environment with every request and recognizes what we are talking about, including object and variable names
+
+## gander 
+
+We use ellmer to specify which model powers the addin.
+
+```{r}
+options(.gander_chat = ellmer::chat_openai())
+```
+
+- Set up a keyboard shortcut from the RStudio 'Modify Keyboard Shortcuts' menu  
+
+- Call the added on selected text or just input a prompt in the chat window
+
+`demoscript.R`
+
+## chatgpt package
+
+Interface to OpenAI's GPT models from RStudio.
+
+- Chat with the LLM in the Viewer pane via `Ask ChatGPT`
+- Run pre-prompted Addins for specific coding tasks (e.g., explain code, debug code, write tests)
+
+[`r fontawesome::fa(name = "link")` chatgpt on GitHub](https://github.com/jcrodriguez1989/chatgpt)
+
+## gptstudio package
+
+- Addins and tools for interacting with LLMs in RStudio
+- Multiple model providers supported (OpenAI, Anthropic, Hugging Face, etc.)
+- Pre-built Addins for common coding tasks (e.g., code generation, code explanation, etc); can modify code in the source editor
+
+[`r fontawesome::fa(name = "link")` gptstudio website](https://michelnivard.github.io/gptstudio/)
+
+## AI agents for RStudio
+
+::::: columns
+::: {.column width="20%"}
+![](https://myownrobs.github.io/myownrobs/logo.png){width="80%"}
+:::
+
+::: {.column width="80%"}
+
+### myownrobs
+
+- File operations, tool use, context awareness
+
+[`r fontawesome::fa(name = "link")` myownrobs.github.io/myownrobs](https://myownrobs.github.io/myownrobs/)
+
+:::
+:::::
+
+### Experimental or forthcoming alternatives 
+- `side` (highly experimental and proof-of-concept)
+- 🤔 Official RStudio AI assistant? 
+
+
+# Questions? Demos?

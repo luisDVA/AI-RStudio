@@ -1,0 +1,324 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Coding with AI in RStudio",
+    "section": "",
+    "text": "📅 Date: December 2, 2025\n🕕 Time: 10 am (UTC -3 Buenos Aires)\nEvent Page"
+  },
+  {
+    "objectID": "index.html#workshop-materials",
+    "href": "index.html#workshop-materials",
+    "title": "Coding with AI in RStudio",
+    "section": "Workshop Materials",
+    "text": "Workshop Materials\nSlides-Luis\nGeneral Demo Script"
+  },
+  {
+    "objectID": "index.html#description",
+    "href": "index.html#description",
+    "title": "Coding with AI in RStudio",
+    "section": "Description",
+    "text": "Description\nThis hands-on tutorial will introduce R users to the transformative power of AI-assisted coding, specifically within the RStudio IDE. We will cover how to use AI-powered coding assistants to accelerate a variety of tasks, from generating boilerplate code and debugging scripts to building professional R packages."
+  },
+  {
+    "objectID": "index.html#general-requirements",
+    "href": "index.html#general-requirements",
+    "title": "Coding with AI in RStudio",
+    "section": "🧰 General Requirements",
+    "text": "🧰 General Requirements\nTo get the most out of this learning opportunity, participants should have:\n\nFamiliarity with the RStudio interface\n\nA basic understanding of R syntax and data structures\n\nExperience writing simple R functions and scripts\n\nA google account\n\n\nRequired Software\nYou will need the following core software installed on your computer:\nR (version 4.4.0 or newer, available since April 2024).\n\nDownload from the R Project website\n\nRStudio (version 2024.04 or newer) - Download the RStudio Desktop Open Source Edition here\n📦 Required R Packages\nMake sure you install ‘myownrobs’ from CRAN or GitHub. Install using:\n\n# stable CRAN version\ninstall.packages(\"myownrobs\")\n# development version from GitHub\ninstall.packages(\"remotes\")\nremotes::install_github(\"MyOwnRobs/myownrobs\")\n# example data \nremotes::install_github(\"jcrodriguez1989/thesimpsons\")\n\nAlso, please install the following packages. These are available on CRAN\n\ngander\nellmer\ngptstudio\nchatgpt\n\ninstall.packages(c(\"gander\", \"ellmer\", \"gptstudio\",\"chatgpt\"))"
+  },
+  {
+    "objectID": "index.html#instructors",
+    "href": "index.html#instructors",
+    "title": "Coding with AI in RStudio",
+    "section": "💻 Instructors 👩‍🎓",
+    "text": "💻 Instructors 👩‍🎓\nJuan Cruz Rodriguez - PhD in Computer Science with over 10 years of R programming experience, including 5 years in the software industry developing production pipelines and applications. Author of the R packages {chatgpt} and {myownrobs}, specializing in AI-assisted programming workflows and tools that enhance developer productivity in R environments.\nLuis D. Verde Arregoitia - PhD in Biology with extensive R programming experience in data analysis, visualization, and statistical modeling. Author of “Large Language Model tools for R” a comprehensive guide to AI-assisted programming workflows. Specializes in integrating AI tools into research pipelines and teaching practical applications of LLMs for data science and reproducible research."
+  },
+  {
+    "objectID": "index.html#code-of-conduct",
+    "href": "index.html#code-of-conduct",
+    "title": "Coding with AI in RStudio",
+    "section": "🤝 Code of Conduct",
+    "text": "🤝 Code of Conduct\nEvery participant agrees to adhere to LatinR’s code of conduct."
+  },
+  {
+    "objectID": "extras.html#llms-are-stateless-1",
+    "href": "extras.html#llms-are-stateless-1",
+    "title": "Coding with AI in RStudio",
+    "section": "LLMs are stateless",
+    "text": "LLMs are stateless\n\nLLMs don’t retain memory of prior interactions\nContext happens by sending all previous messages with each new request\nBecause of limitations on tokens and context size, there are truncation and optimization strategies at work"
+  },
+  {
+    "objectID": "extras.html#llms-are-stateless-2",
+    "href": "extras.html#llms-are-stateless-2",
+    "title": "Coding with AI in RStudio",
+    "section": "LLMs are stateless",
+    "text": "LLMs are stateless\n\n\nStart new chats often\nSplit up tasks across chats\nUse detailed system prompts"
+  },
+  {
+    "objectID": "extras.html#lets-explore",
+    "href": "extras.html#lets-explore",
+    "title": "Coding with AI in RStudio",
+    "section": "Let’s explore",
+    "text": "Let’s explore\n\n\nModels supported by Continue\nLLM leaderboard"
+  },
+  {
+    "objectID": "extras.html#models-providers",
+    "href": "extras.html#models-providers",
+    "title": "Coding with AI in RStudio",
+    "section": "Models != Providers",
+    "text": "Models != Providers\nCompanies train and release models for different use cases\n\n\nGeneral purpose, lightweight models, coding, etc.\nModels may be open or proprietary\nCloud providers may host multiple models from different makers\nWeb-based chats include models + various tools (which are not necessarily evident)"
+  },
+  {
+    "objectID": "extras.html#local-models",
+    "href": "extras.html#local-models",
+    "title": "Coding with AI in RStudio",
+    "section": "Local models",
+    "text": "Local models\nDownload smaller models on our own hardware\n\n\n\nData not shared with a provider\nNo ongoing costs\nWork offline\n\n\n\n\n\nSteep learning curve\nLarge memory requirements\nSlower performance"
+  },
+  {
+    "objectID": "extras.html#note-on-tokens",
+    "href": "extras.html#note-on-tokens",
+    "title": "Coding with AI in RStudio",
+    "section": "Note on Tokens",
+    "text": "Note on Tokens\n\nModels have limits on the number of tokens they can process at once (context window ~ input + output)\nLarger context windows allow for more complex interactions\nMore tokens used = higher costs # Conversations with LLMs"
+  },
+  {
+    "objectID": "extras.html#questions-we-might-put-in-an-llm-chat-window",
+    "href": "extras.html#questions-we-might-put-in-an-llm-chat-window",
+    "title": "Coding with AI in RStudio",
+    "section": "Questions we might put in an LLM chat window?",
+    "text": "Questions we might put in an LLM chat window?\n\n\n&gt; How do I add a subtitle to my ggplot figure?\n&gt; hot to get the third item from every element in list\n&gt; What are the arguments for pivot_wider()?\n&gt; I can’t join my table_1 object with my dat3 data frame, help!\n\n\n. . .\nNote the difference in the type of question. This will be important soon."
+  },
+  {
+    "objectID": "extras.html#section",
+    "href": "extras.html#section",
+    "title": "Coding with AI in RStudio",
+    "section": "",
+    "text": "Role\nDescription\n\n\n\n\nsystem_prompt\nOverarching instructions from the user that define the behavior of the assistant\n\n\nuser\nMessages from the user interactingwith the model\n\n\nassistant\nThe model’s responses to the user"
+  },
+  {
+    "objectID": "extras.html#conversation-with-a-chatbot",
+    "href": "extras.html#conversation-with-a-chatbot",
+    "title": "Coding with AI in RStudio",
+    "section": "Conversation with a chatbot",
+    "text": "Conversation with a chatbot\n 🧍: name three mammals  🤖: dog, cat, mouse \n\n🧍: name three mammals  🤖: perro, gato, ratón\n. . .\n  What happened?"
+  },
+  {
+    "objectID": "extras.html#system-prompts",
+    "href": "extras.html#system-prompts",
+    "title": "Coding with AI in RStudio",
+    "section": "System Prompts",
+    "text": "System Prompts\nDefine specific instructions on role, tone, or constraints\n\n\nNo system prompt?\n\nModels default to base programming, leads to general and less predictable responses"
+  },
+  {
+    "objectID": "extras.html#system-prompts-1",
+    "href": "extras.html#system-prompts-1",
+    "title": "Coding with AI in RStudio",
+    "section": "System Prompts",
+    "text": "System Prompts\nRepeatable, consistent results suited to what we need to do.\n\n“you are an expert R programmer that only uses base R”\n“you are an expert R programmer that only uses base R. Do not add any comments. Do not explain the output”\n“you are an expert R programmer. Comment the code in French”\n\n\n\nellmer prompt design Vignette"
+  },
+  {
+    "objectID": "extras.html#ellmer-system-prompts",
+    "href": "extras.html#ellmer-system-prompts",
+    "title": "Coding with AI in RStudio",
+    "section": "ellmer system prompts",
+    "text": "ellmer system prompts\n\nlibrary(ellmer)\nmy_chat &lt;- chat_openai() \nmy_chat\n\n Chat with the model then look at your chat object again\n Create a new chat object with a different model and system prompt"
+  },
+  {
+    "objectID": "RStudioAI.html",
+    "href": "RStudioAI.html",
+    "title": "Coding with AI in RStudio",
+    "section": "",
+    "text": "@jcrodriguez1989\n Personal site\n\n\n\nSoftware Engineer\nData Scientist\nSaaS Builder\n\n\n\n\n\n\n\n @LuisDVA\n liomys.mx\n\n\n\nMammals, macroecology, conservation\nCertified Instructor & mentor\nPackage developer\n\n\n\n\n\n\n\n\n\nTools, packages, and extensions for working with LLMs + R\n\nEnglish and Spanish, updated 2x/month\n\n\n\n\nhome\n\n\n\n\n\nPackages for today\ninstall.packages(c(\"gander\", \"ellmer\", \"gptstudio\",\"chatgpt\",\"myownrobs\"))\nremotes::install_github(\"jcrodriguez1989/thesimpsons\")\n We need an API key to identify ourselves to the model provider and authenticate our encrypted connection to their servers\nTemporary key setup:\nSys.setenv(OPENAI_API_KEY = \"api_key\")\n\n\n\nPredict and generate text by estimating the probability of tokens occurring in a given sequence.\n\n\n\nAdd more parameters and massive datasets, enabling more complex tasks\n\n\n\nBasic units of text that LLMs use to process language. May be words, letters or numbers, character sets, combinations of words, and punctuation.\n\n\n\n\n\n\n\n\n\n\n\nImage created with DALL·E\n\n\n\n\nAfter drinking some water, the dog went back to the bed to feed her ___________.\n\n\n\n. . .\n\n\n\nToken Possibilities app by Garrick Aiden Buie\nCode to run the app locally on your machine can be found here\n\n\n\nJim Amos on linkedin:\n\nLLMs are language calculators: they use Natural Language Processing algorithms to intepret prompts then generate statistically plausible answers rendered from algebraic vectors…\n\n. . .\n\nstatistically plausible can be good enough for what we need\n\n\n\n\nText generation, translation, sentiment analysis, writing and debugging code, generating images and videos, etc.\n\n\n\n\n\nI believe everyone deserves the ability to automate tedious tasks in their lives with computers - Simon Willison\n\n\n..providing a way for people to talk with machines in plain language constitutes a dramatic step forward in making computing accessible to everyone - Carl Bergstrom (paraphrased)"
+  },
+  {
+    "objectID": "RStudioAI.html#section",
+    "href": "RStudioAI.html#section",
+    "title": "Coding with AI in RStudio",
+    "section": "",
+    "text": "Juan Cruz Rodriguez\n\n @jcrodriguez1989\n Personal site\n\n\n\nSoftware Engineer\nData Scientist\nSaaS Builder\n\n\n\nLuis D. Verde Arregoitia\n\n @LuisDVA\n liomys.mx\n\n\n\nMammals, macroecology, conservation\nCertified Instructor & mentor\nPackage developer"
+  },
+  {
+    "objectID": "RStudioAI.html#online-guide",
+    "href": "RStudioAI.html#online-guide",
+    "title": "Coding with AI in RStudio",
+    "section": "Online Guide",
+    "text": "Online Guide\n\nTools, packages, and extensions for working with LLMs + R\n\nEnglish and Spanish, updated 2x/month\n\n\nhome"
+  },
+  {
+    "objectID": "RStudioAI.html#quick-start",
+    "href": "RStudioAI.html#quick-start",
+    "title": "Coding with AI in RStudio",
+    "section": "Quick Start",
+    "text": "Quick Start\nPackages for today\ninstall.packages(c(\"gander\", \"ellmer\", \"gptstudio\",\"chatgpt\",\"myownrobs\"))\nremotes::install_github(\"jcrodriguez1989/thesimpsons\")\n We need an API key to identify ourselves to the model provider and authenticate our encrypted connection to their servers\nTemporary key setup:\nSys.setenv(OPENAI_API_KEY = \"api_key\")"
+  },
+  {
+    "objectID": "RStudioAI.html#language-models",
+    "href": "RStudioAI.html#language-models",
+    "title": "Coding with AI in RStudio",
+    "section": "Language models",
+    "text": "Language models\nPredict and generate text by estimating the probability of tokens occurring in a given sequence.\n\nLarge language models\nAdd more parameters and massive datasets, enabling more complex tasks\n\nTokens\nBasic units of text that LLMs use to process language. May be words, letters or numbers, character sets, combinations of words, and punctuation."
+  },
+  {
+    "objectID": "RStudioAI.html#section-1",
+    "href": "RStudioAI.html#section-1",
+    "title": "Coding with AI in RStudio",
+    "section": "",
+    "text": "Image created with DALL·E\n\n\n\n\nAfter drinking some water, the dog went back to the bed to feed her ___________."
+  },
+  {
+    "objectID": "RStudioAI.html#demo",
+    "href": "RStudioAI.html#demo",
+    "title": "Coding with AI in RStudio",
+    "section": "Demo",
+    "text": "Demo\nToken Possibilities app by Garrick Aiden Buie\nCode to run the app locally on your machine can be found here"
+  },
+  {
+    "objectID": "RStudioAI.html#section-2",
+    "href": "RStudioAI.html#section-2",
+    "title": "Coding with AI in RStudio",
+    "section": "",
+    "text": "Jim Amos on linkedin:\n\nLLMs are language calculators: they use Natural Language Processing algorithms to intepret prompts then generate statistically plausible answers rendered from algebraic vectors…\n\n\n\nstatistically plausible can be good enough for what we need"
+  },
+  {
+    "objectID": "RStudioAI.html#llms-can-help-us-with",
+    "href": "RStudioAI.html#llms-can-help-us-with",
+    "title": "Coding with AI in RStudio",
+    "section": "LLMs can help us with:",
+    "text": "LLMs can help us with:\n\nText generation, translation, sentiment analysis, writing and debugging code, generating images and videos, etc."
+  },
+  {
+    "objectID": "RStudioAI.html#section-3",
+    "href": "RStudioAI.html#section-3",
+    "title": "Coding with AI in RStudio",
+    "section": "",
+    "text": "I believe everyone deserves the ability to automate tedious tasks in their lives with computers - Simon Willison\n\n\n..providing a way for people to talk with machines in plain language constitutes a dramatic step forward in making computing accessible to everyone - Carl Bergstrom (paraphrased)"
+  },
+  {
+    "objectID": "RStudioAI.html#autocomplete",
+    "href": "RStudioAI.html#autocomplete",
+    "title": "Coding with AI in RStudio",
+    "section": "Autocomplete",
+    "text": "Autocomplete\n\n\nModels suggest ‘ghost text’ as we type\n\nVery distracting during teaching\n\nSuggestions may be unhelpful but mostly harmless\n\n\nIn RStudio completions can be enabled with GitHub Copilot"
+  },
+  {
+    "objectID": "RStudioAI.html#chats",
+    "href": "RStudioAI.html#chats",
+    "title": "Coding with AI in RStudio",
+    "section": "Chats",
+    "text": "Chats\n\n\nSend prompts, get answers\nOften let us provide context and upload files\nResults can be copied or inserted directly to a script\n\n\nCan be used on the web, in IDEs, command lines, apps, etc."
+  },
+  {
+    "objectID": "RStudioAI.html#agents",
+    "href": "RStudioAI.html#agents",
+    "title": "Coding with AI in RStudio",
+    "section": "Agents",
+    "text": "Agents\n\nCan run code and change files\nFollow a general plan\nWork on a task ‘autonomously’\nToken-hungry and potentially slow\nMakes us assume that results are correct"
+  },
+  {
+    "objectID": "RStudioAI.html#where-are-the-models-who-makes-them",
+    "href": "RStudioAI.html#where-are-the-models-who-makes-them",
+    "title": "Coding with AI in RStudio",
+    "section": "Where are the models? Who makes them?",
+    "text": "Where are the models? Who makes them?\n\nMany popular models live on the cloud\n\nOpenAI (Known for GPT series including ChatGPT)\nGoogle AI (Gemini models)\nAnthropic (Claude models)\nDeepSeek (DeepSeek R1)\nGitHub Copilot (multiple models)"
+  },
+  {
+    "objectID": "RStudioAI.html#cloud-hosted-models",
+    "href": "RStudioAI.html#cloud-hosted-models",
+    "title": "Coding with AI in RStudio",
+    "section": "Cloud-Hosted models",
+    "text": "Cloud-Hosted models\n\n\n👍\n\nRelatively easy setup\n\nCreate account, set up billing if applicable, get an API key\n\nAccess to new and in-development models and massive computing power\n\n\n\n\n👎\n\nCan be costly\nNeed internet access\nWe send our data to the API"
+  },
+  {
+    "objectID": "RStudioAI.html#which-model-do-i-use",
+    "href": "RStudioAI.html#which-model-do-i-use",
+    "title": "Coding with AI in RStudio",
+    "section": "Which model do I use?",
+    "text": "Which model do I use?\nConsiderations\n\n\n\nPricing\nFree tiers, token pricing, billing policies\nContext Windows\nCompatibility with our chosen tools\nSpeed\n\n\n\n\n\nPerformance\nPrivacy\nHardware"
+  },
+  {
+    "objectID": "RStudioAI.html#traditional-workflow",
+    "href": "RStudioAI.html#traditional-workflow",
+    "title": "Coding with AI in RStudio",
+    "section": "Traditional Workflow",
+    "text": "Traditional Workflow\n\nAsk the chatbot in the browser\nCopy the response and paste it in R\nShare the errors or output with the chat\nRepeat (and potentially introduce errors)"
+  },
+  {
+    "objectID": "RStudioAI.html#however",
+    "href": "RStudioAI.html#however",
+    "title": "Coding with AI in RStudio",
+    "section": "However",
+    "text": "However\nShifting our attention between different tasks or programs can be tiring and make us less productive and efficient. ***\n\nCopying and pasting code snippets and console output back and forth can lead to mistakes and loss of context. ***\n\n\nThe chat window in a browser is unaware of our files and our R environment."
+  },
+  {
+    "objectID": "RStudioAI.html#context-aware-help",
+    "href": "RStudioAI.html#context-aware-help",
+    "title": "Coding with AI in RStudio",
+    "section": "Context-aware help",
+    "text": "Context-aware help\n\nAsk the chatbot in the browser IDE\nCopy Apply the response and paste it in R\nShare the errors or output with the chat\nRepeat (and potentially introduce errors)"
+  },
+  {
+    "objectID": "RStudioAI.html#ai-in-rstudio",
+    "href": "RStudioAI.html#ai-in-rstudio",
+    "title": "Coding with AI in RStudio",
+    "section": "AI in RStudio",
+    "text": "AI in RStudio\n\nInteract with LLMs in the R console\n\nCall RStudio Addins that interact with LLMs\n\nChat with an assistant running in the Viewer pane\n\nUse CLI tools from the terminal pane"
+  },
+  {
+    "objectID": "RStudioAI.html#interact-with-llms-in-the-r-console",
+    "href": "RStudioAI.html#interact-with-llms-in-the-r-console",
+    "title": "Coding with AI in RStudio",
+    "section": "Interact with LLMs in the R console",
+    "text": "Interact with LLMs in the R console\n\n\n\n\nellmer\n\nRobust and designed specifically for easy interaction with LLMs directly from R\nBroad provider support and meant for production\nAllows models to extend their capabilities by executing R code\nOutputs are immediately usable in R\n\n ellmer.tidyverse.org"
+  },
+  {
+    "objectID": "RStudioAI.html#section-4",
+    "href": "RStudioAI.html#section-4",
+    "title": "Coding with AI in RStudio",
+    "section": "",
+    "text": "library(ellmer)\nmy_chat &lt;- chat_openai() \nmy_chat"
+  },
+  {
+    "objectID": "RStudioAI.html#interacting-with-the-chat-object",
+    "href": "RStudioAI.html#interacting-with-the-chat-object",
+    "title": "Coding with AI in RStudio",
+    "section": "Interacting with the chat object",
+    "text": "Interacting with the chat object\nWithout leaving R:\n\n\n\nIn the R console\nlive_console(my_chat)\n\nIn our web browser\nlive_browser(my_chat)"
+  },
+  {
+    "objectID": "RStudioAI.html#gander",
+    "href": "RStudioAI.html#gander",
+    "title": "Coding with AI in RStudio",
+    "section": "gander",
+    "text": "gander\n\n\n\n\n\nMore than a simple chat window\nPowered by ellmer\nRStudio & Positron\n\n\ngander receives a snapshot of our environment with every request and recognizes what we are talking about, including object and variable names"
+  },
+  {
+    "objectID": "RStudioAI.html#gander-1",
+    "href": "RStudioAI.html#gander-1",
+    "title": "Coding with AI in RStudio",
+    "section": "gander",
+    "text": "gander\nWe use ellmer to specify which model powers the addin.\n\nSet up a keyboard shortcut from the RStudio ‘Modify Keyboard Shortcuts’ menu\nCall the added on selected text or just input a prompt in the chat window\n\ndemoscript.R"
+  },
+  {
+    "objectID": "RStudioAI.html#chatgpt-package",
+    "href": "RStudioAI.html#chatgpt-package",
+    "title": "Coding with AI in RStudio",
+    "section": "chatgpt package",
+    "text": "chatgpt package\nInterface to OpenAI’s GPT models from RStudio.\n\nChat with the LLM in the Viewer pane via Ask ChatGPT\nRun pre-prompted Addins for specific coding tasks (e.g., explain code, debug code, write tests)\n\n chatgpt on GitHub"
+  },
+  {
+    "objectID": "RStudioAI.html#gptstudio-package",
+    "href": "RStudioAI.html#gptstudio-package",
+    "title": "Coding with AI in RStudio",
+    "section": "gptstudio package",
+    "text": "gptstudio package\n\nAddins and tools for interacting with LLMs in RStudio\nMultiple model providers supported (OpenAI, Anthropic, Hugging Face, etc.)\nPre-built Addins for common coding tasks (e.g., code generation, code explanation, etc); can modify code in the source editor\n\n gptstudio website"
+  },
+  {
+    "objectID": "RStudioAI.html#ai-agents-for-rstudio",
+    "href": "RStudioAI.html#ai-agents-for-rstudio",
+    "title": "Coding with AI in RStudio",
+    "section": "AI agents for RStudio",
+    "text": "AI agents for RStudio\n\n\n\n\nmyownrobs\n\nFile operations, tool use, context awareness\n\n myownrobs.github.io/myownrobs\n\nExperimental or forthcoming alternatives\n\nside (highly experimental and proof-of-concept)\n🤔 Official RStudio AI assistant?"
+  }
+]

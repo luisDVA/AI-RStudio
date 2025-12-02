@@ -1,0 +1,157 @@
+---
+title: "Coding with AI in RStudio"
+subtitle: "LatinR 2025"
+date: "December 2 2025"
+format:
+  revealjs:
+    slide-number: true
+    theme: slides.scss
+editor: visual
+---
+## LLMs are stateless
+
+![](imgs/MementO.jpg)
+
+## LLMs are stateless
+
+-   LLMs don't retain memory of prior interactions
+
+-   Context happens by sending all previous messages with each new request
+
+-   Because of limitations on tokens and context size, there are truncation and optimization strategies at work
+
+## LLMs are stateless
+
+::: {large-slide-text}
+-   Start new chats often
+
+-   Split up tasks across chats
+
+-   Use detailed system prompts
+:::
+
+
+## Let's explore
+
+::: large-font-slide
+-   [Models](https://docs.continue.dev/customize/model-providers) supported by Continue
+
+-   LLM [leaderboard](https://artificialanalysis.ai/leaderboards/models)
+:::
+
+## Models != Providers
+
+Companies train and release models for different use cases
+
+::: incremental
+-   General purpose, lightweight models, coding, etc.
+-   Models may be open or proprietary
+-   Cloud providers may host multiple models from different makers
+-   Web-based chats include models + various tools (which are not necessarily evident)
+:::
+
+## Local models
+
+Download smaller models on our own hardware
+
+:::::: columns
+::: {.column width="43%"}
+-   Data not shared with a provider
+-   No ongoing costs
+-   Work offline
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="43%"}
+-   Steep learning curve
+-   Large memory requirements
+-   Slower performance
+:::
+::::::
+## Note on Tokens
+
+-   Models have limits on the number of tokens they can process at once (context window \~ input + output)
+-   Larger context windows allow for more complex interactions
+-   More tokens used = higher costs
+# Conversations with LLMs
+
+## Questions we might put in an LLM chat window?
+
+<br/>
+
+::: retro-console-window
+\> How do I add a subtitle to my ggplot figure?\
+\> hot to get the third item from every element in list\
+\> What are the arguments for pivot_wider()?\
+\> I can't join my table_1 object with my dat3 data frame, help!
+:::
+
+<br/>
+
+. . .
+
+Note the difference in the type of question. This will be important soon.
+
+## 
+
+| Role | Description |
+|:-------------------|:---------------------------------------------------|
+| `system_prompt` | Overarching instructions from the user that define the behavior of the assistant |
+| `user` | Messages from the user interacting<br>with the model |
+| `assistant` | The model's responses to the user |
+
+## Conversation with a chatbot
+
+<br> 🧍: name three mammals <br> 🤖: dog, cat, mouse <br/>
+
+<hr>
+
+🧍: name three mammals <br> 🤖: perro, gato, ratón
+
+. . .
+
+<br/> <br/> **What happened?**
+
+## System Prompts
+
+Define specific instructions on role, tone, or constraints
+
+<br/>
+
+### No system prompt?
+
+-   Models default to base programming, leads to general and less predictable responses
+
+## System Prompts
+
+Repeatable, consistent results suited to what we need to do.
+
+-   "you are an expert R programmer that only uses base R"
+
+-   "you are an expert R programmer that only uses base R. Do not add any comments. Do not explain the output"
+
+-   "you are an expert R programmer. Comment the code in French"
+
+:::: rightref
+::: refbox
+ellmer prompt design [Vignette](https://ellmer.tidyverse.org/articles/prompt-design.html)
+:::
+::::
+
+## ellmer system prompts 
+
+```{r}
+#| eval: false
+#| echo: true
+
+library(ellmer)
+my_chat <- chat_openai() 
+my_chat
+```
+
+<br/> Chat with the model then look at your chat object again
+
+<br/> Create a new chat object with a different model and system prompt
+

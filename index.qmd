@@ -1,0 +1,76 @@
+---
+title: "Coding with AI in RStudio"
+execute: 
+  echo: true
+toc: true
+---
+
+📅 **Date:** December 2, 2025
+
+🕕 **Time:** 10 am (UTC -3 Buenos Aires)
+
+[**Event Page**](https://www.eventbrite.cl/e/coding-with-ai-in-rstudio-tickets-1962817615325?aff=oddtdtcreator)
+
+## Workshop Materials
+
+[Slides-Luis](RStudioAI.qmd){.external target="_blank"}  
+[General Demo Script](demoscript.R){style="font-size: 1.2rem; background-color: #fff0f3; padding: 1px;	border-radius: 6px; text-align: center;"}
+
+## Description
+
+This hands-on tutorial will introduce R users to the transformative power of AI-assisted coding, specifically within the **RStudio** IDE. We will cover how to use AI-powered coding assistants to accelerate a variety of tasks, from generating boilerplate code and debugging scripts to building professional R packages.
+
+## 🧰 General Requirements
+
+To get the most out of this learning opportunity, participants should have:  
+
+- Familiarity with the RStudio interface\
+- A basic understanding of R syntax and data structures\
+- Experience writing simple R functions and scripts\
+- A google account
+
+### Required Software
+
+You will need the following core software installed on your computer:
+
+R (version 4.4.0 or newer, available since April 2024).
+
+-   Download from the R Project [website](https://cran.r-project.org)
+
+RStudio (version 2024.04 or newer) - Download the RStudio Desktop Open Source Edition [here](https://posit.co/download/rstudio-desktop/)
+
+📦 Required R Packages
+
+Make sure you install 'myownrobs' from CRAN or GitHub. Install using:
+
+```{r}
+#| echo: TRUE
+#| eval: FALSE
+
+# stable CRAN version
+install.packages("myownrobs")
+# development version from GitHub
+install.packages("remotes")
+remotes::install_github("MyOwnRobs/myownrobs")
+# example data 
+remotes::install_github("jcrodriguez1989/thesimpsons")
+```
+
+Also, please install the following packages. These are available on CRAN
+
+-   gander
+-   ellmer
+-   gptstudio
+-   chatgpt
+
+`install.packages(c("gander", "ellmer", "gptstudio","chatgpt"))`
+
+## 💻 Instructors 👩‍🎓
+
+**Juan Cruz Rodriguez** - PhD in Computer Science with over 10 years of R programming experience, including 5 years in the software industry developing production pipelines and applications. Author of the R packages {chatgpt} and {myownrobs}, specializing in AI-assisted programming workflows and tools that enhance developer productivity in R environments.
+
+**Luis D. Verde Arregoitia** - PhD in Biology with extensive R programming experience in data analysis, visualization, and statistical modeling. Author of “Large Language Model tools for R” a comprehensive guide to AI-assisted programming workflows. Specializes in integrating AI tools into research pipelines and teaching practical applications of LLMs for data science and reproducible research.
+
+## 🤝 Code of Conduct
+
+Every participant agrees to adhere to LatinR's [code of conduct](https://latinr.org/sobre/coc/).

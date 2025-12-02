@@ -1,0 +1,25 @@
+project:
+  type: website
+  output-dir: docs
+
+website:
+  title: "LatinR 2025 - Coding with AI in RStudio"
+  navbar:
+    pinned: true
+    align: left
+    left: 
+      - href: index.qmd
+        text: Home
+  page-footer:
+    left: "Built with [Quarto](https://quarto.org/)."
+    right: "Luis D. Verde Arregoitia and Juan Cruz Rodriguez - 2025"
+
+format:
+  html:
+    theme: 
+      light: [pulse,web_styles.scss]
+    toc: true
+    mainfont: "Momo Trust Sans"
+    
+execute:
+  freeze: auto
